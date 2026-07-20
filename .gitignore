@@ -46,3 +46,15 @@ next-env.d.ts
 *.db
 *.db-journal
 prisma/*.db
+
+# Uploaded attachments (local disk storage)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Nested project deps/build output
+backend/node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Local env template with real secrets — never commit
+_env

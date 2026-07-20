@@ -1,54 +1,17 @@
 {
   "name": "tiqket",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Tiqket — IQ suite service desk (Echo-aligned)",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start"
-  },
-  "dependencies": {
-    "@auth/prisma-adapter": "^2.11.2",
-    "@prisma/client": "^5.22.0",
-    "@radix-ui/react-avatar": "^1.2.0",
-    "@radix-ui/react-checkbox": "^1.3.5",
-    "@radix-ui/react-dialog": "^1.1.17",
-    "@radix-ui/react-dropdown-menu": "^2.1.18",
-    "@radix-ui/react-label": "^2.1.10",
-    "@radix-ui/react-popover": "^1.1.17",
-    "@radix-ui/react-progress": "^1.1.10",
-    "@radix-ui/react-scroll-area": "^1.2.12",
-    "@radix-ui/react-select": "^2.3.1",
-    "@radix-ui/react-separator": "^1.1.10",
-    "@radix-ui/react-slot": "^1.3.0",
-    "@radix-ui/react-switch": "^1.3.1",
-    "@radix-ui/react-tabs": "^1.1.15",
-    "@radix-ui/react-tooltip": "^1.2.10",
-    "bcryptjs": "^3.0.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "date-fns": "^4.4.0",
-    "lucide-react": "^1.22.0",
-    "next": "15.5.19",
-    "next-auth": "^4.24.14",
-    "prisma": "^5.22.0",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "recharts": "^3.9.1",
-    "tailwind-merge": "^3.6.0"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "migrate": "psql $DATABASE_URL -f backend/sql/migrations/001_create_tiqket_schema.sql && psql $DATABASE_URL -f backend/sql/migrations/002_rls_policies.sql",
+    "seed": "node backend/scripts/seed.js"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "dotenv": "^17.4.2",
-    "tailwindcss": "^4",
-    "tsx": "^4.22.4",
-    "typescript": "^5"
+    "concurrently": "^9.0.0"
   }
 }
